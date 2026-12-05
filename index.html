@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drop Shop — Recargas al Instante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #070913;
+      --bg-surface: #0d1224;
+      --bg-card: #121830;
+      --bg-card-hover: #172040;
+      --bg-input: #0a0e1d;
+      --accent-blue: #3b82f6;
+      --accent-blue-bright: #60a5fa;
+      --accent-violet: #8b5cf6;
+      --accent-violet-bright: #a78bfa;
+      --accent-grad: linear-gradient(135deg, #2563eb 0%, #6366f1 52%, #8b5cf6 100%);
+      --accent-grad-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(139, 92, 246, 0.18));
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-glow: rgba(99, 102, 241, 0.45);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --shadow-card: 0 12px 32px rgba(2, 6, 23, 0.55);
+      --shadow-glow: 0 10px 28px rgba(79, 70, 229, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(37, 99, 235, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(59, 130, 246, 0.08), transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 72px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 9, 19, 0.84);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .brand-emblem {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1.5px solid rgba(129, 140, 248, 0.5);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+      flex-shrink: 0;
+      background: var(--bg-surface);
+    }
+
+    .brand-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 0%, #93c5fd 52%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: rgba(18, 24, 48, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--border-glow);
+      background: rgba(30, 41, 82, 0.95);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill.active,
+    .nav-pill.primary {
+      background: var(--accent-grad);
+      border-color: transparent;
+      box-shadow: var(--shadow-glow);
+      color: #fff;
+    }
+
+    .token-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.36);
+      color: #ddd6fe;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      padding-top: 22px;
+      animation: fadeIn 0.24s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero / Carousel */
+    .hero-carousel {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, #0f172a 0%, #161b3a 55%, #231746 100%);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .carousel-slides {
+      display: flex;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      padding: 26px 24px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: center;
+      position: relative;
+    }
+
+    .carousel-slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 82% 25%, rgba(96, 165, 250, 0.18), transparent 48%),
+                  radial-gradient(circle at 20% 85%, rgba(139, 92, 246, 0.2), transparent 52%);
+      pointer-events: none;
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #bfdbfe;
+      margin-bottom: 12px;
+    }
+
+    .slide-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .slide-desc {
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      max-width: 540px;
+      margin-bottom: 18px;
+    }
+
+    .slide-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent-grad);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-glow);
+      background: rgba(30, 41, 82, 0.9);
+    }
+
+    .slide-visual {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .slide-art-frame {
+      width: 176px;
+      height: 176px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(139, 92, 246, 0.45);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.75);
+      background: var(--bg-surface);
+    }
+
+    .slide-art-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      bottom: 14px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 7px;
+      pointer-events: auto;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      transition: all 0.22s ease;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+    }
+
+    .carousel-arrows {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .carousel-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(10, 14, 29, 0.82);
+      border: 1px solid var(--border-subtle);
+      color: #fff;
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      transition: all 0.18s ease;
+    }
+
+    .carousel-btn:hover {
+      border-color: var(--border-glow);
+      background: rgba(59, 130, 246, 0.28);
+    }
+
+    /* Highlights Strip */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .highlight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .highlight-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .highlight-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.3);
+    }
+
+    .highlight-tag.violet {
+      background: rgba(139, 92, 246, 0.18);
+      color: #ddd6fe;
+      border-color: rgba(167, 139, 250, 0.35);
+    }
+
+    .highlight-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .highlight-text {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Game Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.72);
+    }
+
+    .game-banner {
+      height: 126px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .game-banner.ff {
+      background: linear-gradient(135deg, #3b1764 0%, #1d358a 60%, #0f172a 100%);
+    }
+
+    .game-banner.bs {
+      background: linear-gradient(135deg, #172554 0%, #312e81 60%, #0f172a 100%);
+    }
+
+    .game-banner.pubg {
+      background: linear-gradient(135deg, #1e1b4b 0%, #1e40af 62%, #090d1a 100%);
+    }
+
+    .game-badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-popular {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.45);
+    }
+
+    .badge-currency {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(7, 9, 19, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+    }
+
+    .game-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .game-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .game-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .game-meta-box {
+      background: rgba(10, 14, 29, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+    }
+
+    .game-meta-box span {
+      color: var(--text-muted);
+    }
+
+    .game-meta-box strong {
+      color: #c4b5fd;
+    }
+
+    /* Loyalty Banner on Home */
+    .loyalty-strip {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(139, 92, 246, 0.18));
+      border: 1px solid rgba(139, 92, 246, 0.34);
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .loyalty-strip h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .loyalty-strip p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    /* Recharge View */
+    .back-row {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .recharge-header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-card);
+    }
+
+    .recharge-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field-input:focus,
+    .field-select:focus {
+      outline: none;
+      border-color: var(--accent-blue-bright);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .id-warning {
+      margin-top: 7px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+    }
+
+    .packages-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .pkg-card {
+      background: rgba(10, 14, 29, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.18s ease;
+    }
+
+    .pkg-card:hover {
+      border-color: rgba(129, 140, 248, 0.5);
+    }
+
+    .pkg-card.selected {
+      background: rgba(37, 99, 235, 0.16);
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.24);
+    }
+
+    .pkg-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: #fff;
+    }
+
+    .pkg-bonus {
+      font-size: 0.76rem;
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .pkg-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pkg-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #93c5fd;
+    }
+
+    .pkg-fichas {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ddd6fe;
+    }
+
+    .btn-select {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(30, 41, 82, 0.95);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .pkg-card.selected .btn-select {
+      background: var(--accent-grad);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Payment Methods */
+    .payment-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pay-tab {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .pay-tab.active {
+      background: var(--accent-grad-soft);
+      border-color: #818cf8;
+      color: #fff;
+    }
+
+    .receiver-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+
+    .receiver-title {
+      font-weight: 800;
+      color: #c4b5fd;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    .receiver-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 3px 0;
+      color: #cbd5e1;
+    }
+
+    .receiver-line strong {
+      color: #f8fafc;
+      text-align: right;
+    }
+
+    .copy-row {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.25);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-copy-mini {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #bfdbfe;
+      transition: all 0.18s ease;
+    }
+
+    .btn-copy-mini:hover {
+      background: rgba(59, 130, 246, 0.35);
+    }
+
+    .sender-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 8px;
+      padding-top: 12px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .btn-pay {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent-grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.96rem;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-pay:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* Account & Vertical Profile */
+    .account-switch-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--bg-surface);
+      padding: 6px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      max-width: 540px;
+      margin: 0 auto 22px;
+    }
+
+    .switch-btn {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.18s ease;
+    }
+
+    .switch-btn.active {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .login-card {
+      max-width: 500px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .quick-login-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .guest-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .divider-label {
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      margin: 14px 0;
+    }
+
+    /* Vertical Profile Card */
+    .vertical-profile-wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .vertical-profile-card {
+      background: linear-gradient(180deg, #151d3b 0%, #0e1429 100%);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: var(--radius-xl);
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .profile-avatar-box {
+      width: 118px;
+      height: 118px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 2px solid #818cf8;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.45);
+      margin-bottom: 14px;
+      background: var(--bg-surface);
+    }
+
+    .profile-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .profile-email {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .loyalty-stats-col {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-row-card {
+      background: rgba(7, 9, 19, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-row-card span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-row-card strong {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #c4b5fd;
+    }
+
+    .redeem-box {
+      width: 100%;
+      background: rgba(139, 92, 246, 0.12);
+      border: 1px solid rgba(167, 139, 250, 0.34);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      text-align: left;
+    }
+
+    .redeem-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .redeem-desc {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    /* History */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: rgba(7, 9, 19, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    .history-item strong {
+      display: block;
+      color: #f8fafc;
+      font-size: 0.88rem;
+    }
+
+    .history-item span {
+      color: var(--text-muted);
+    }
+
+    .history-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      white-space: nowrap;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      max-width: 360px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: #131b36;
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      color: #f8fafc;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 16px 36px rgba(2, 6, 23, 0.85);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.24s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .games-grid,
+      .highlights-grid,
+      .recharge-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .carousel-slide {
+        grid-template-columns: 1fr;
+        padding-bottom: 52px;
+      }
+
+      .slide-visual {
+        order: -1;
+      }
+
+      .slide-art-frame {
+        width: 136px;
+        height: 136px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .packages-list,
+      .sender-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-link" onclick="navigateTo('home')" aria-label="Ir al inicio de Drop Shop">
+        <div class="brand-emblem">
+          <img id="headerEmblemImg" alt="Emblema oficial de Drop Shop" />
+        </div>
+        <div class="brand-titles">
+          <span class="brand-name">Drop Shop</span>
+          <span class="brand-sub">Recargas al instante en Bs.</span>
+        </div>
+      </button>
+
+      <nav class="nav-actions">
+        <div class="token-chip" title="Saldo de fidelización">
+          <span id="topFichasText">0 Dropfichas</span>
+          <span>•</span>
+          <span id="topDropkensText">0 Dropkens</span>
+        </div>
+        <button id="navHomeBtn" class="nav-pill active" onclick="navigateTo('home')">Inicio</button>
+        <button id="navAccountBtn" class="nav-pill primary" onclick="navigateTo('account')">Cuenta y Perfil</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero-carousel">
+        <div id="carouselSlides" class="carousel-slides">
+          <article class="carousel-slide">
+            <div class="slide-content">
+              <span class="slide-kicker">Entrega Rápida • Drop Shop</span>
+              <h1 class="slide-title">Recarga tus juegos favoritos en Bs.</h1>
+              <p class="slide-desc">
+                Elige entre Free Fire, Blood Strike o PUBG Mobile, ingresa tu ID con atención y acumula Dropfichas en cada compra para canjear Dropkens.
+              </p>
+              <div class="slide-actions">
+                <button class="btn-primary" onclick="scrollToCatalog()">Ver Juegos</button>
+                <button class="btn-secondary" onclick="navigateTo('account')">Mi Perfil y Dropkens</button>
+              </div>
+            </div>
+            <div class="slide-visual">
+              <div class="slide-art-frame">
+                <img id="slideArt1" alt="Drop Shop Paracaídas" />
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-slide">
+            <div class="slide-content">
+              <span class="slide-kicker">Programa de Fidelización</span>
+              <h2 class="slide-title">100 Dropfichas = 1 Dropken</h2>
+              <p class="slide-desc">
+                Cada recarga suma Dropfichas según el volumen de tu paquete. Canjea tus Dropkens directamente por la recarga mínima de PUBG Mobile.
+              </p>
+              <div class="slide-actions">
+                <button class="btn-primary" onclick="openGameRecharge('pubg')">Recargar PUBG Mobile</button>
+                <button class="btn-secondary" onclick="navigateTo('account')">Ver Saldo</button>
+              </div>
+            </div>
+            <div class="slide-visual">
+              <div class="slide-art-frame">
+                <img id="slideArt2" alt="Dropkens Drop Shop" />
+              </div>
+            </div>
+          </article>
+
+          <article class="carousel-slide">
+            <div class="slide-content">
+              <span class="slide-kicker">Métodos Disponibles</span>
+              <h2 class="slide-title">Pago Móvil y Canje Dropkens</h2>
+              <p class="slide-desc">
+                Completa los datos obligatorios del emisor en Pago Móvil o usa tus Dropkens acumulados desde tu perfil vertical en Drop Shop.
+              </p>
+              <div class="slide-actions">
+                <button class="btn-primary" onclick="openGameRecharge('ff')">Recargar Free Fire</button>
+                <button class="btn-secondary" onclick="openGameRecharge('bs')">Recargar Blood Strike</button>
+              </div>
+            </div>
+            <div class="slide-visual">
+              <div class="slide-art-frame">
+                <img id="slideArt3" alt="Catálogo Drop Shop" />
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="carousel-controls">
+          <div class="carousel-dots" id="carouselDots">
+            <button class="carousel-dot active" onclick="setSlide(0)" aria-label="Banner 1"></button>
+            <button class="carousel-dot" onclick="setSlide(1)" aria-label="Banner 2"></button>
+            <button class="carousel-dot" onclick="setSlide(2)" aria-label="Banner 3"></button>
+          </div>
+          <div class="carousel-arrows">
+            <button class="carousel-btn" onclick="prevSlide()" aria-label="Anterior">‹</button>
+            <button class="carousel-btn" onclick="nextSlide()" aria-label="Siguiente">›</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <div class="highlight-top">
+            <span class="highlight-tag">CATÁLOGO</span>
+          </div>
+          <div class="highlight-title">3 Títulos Seleccionados</div>
+          <p class="highlight-text">Free Fire, Blood Strike y PUBG Mobile con paquetes en Bolívares.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-top">
+            <span class="highlight-tag violet">FIDELIDAD</span>
+          </div>
+          <div class="highlight-title">Acumula Dropfichas</div>
+          <p class="highlight-text">Gana Dropfichas en cada orden: cada 100 Dropfichas equivale a 1 Dropken.</p>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-top">
+            <span class="highlight-tag">CANJE</span>
+          </div>
+          <div class="highlight-title">Premio PUBG Mobile</div>
+          <p class="highlight-text">Canjea tus Dropkens por la recarga mínima de PUBG Mobile desde tu perfil.</p>
+        </div>
+      </div>
+
+      <div id="catalogSection" class="section-head">
+        <div>
+          <h2 class="section-title">Juegos Disponibles</h2>
+          <p class="section-subtitle">Selecciona un juego para ver sus paquetes en Bs. y realizar tu recarga.</p>
+        </div>
+      </div>
+
+      <div class="games-grid">
+        <!-- Free Fire -->
+        <article class="game-card">
+          <div>
+            <div class="game-banner ff">
+              <div class="game-badges-row">
+                <span class="badge-popular">POPULAR</span>
+                <span class="badge-currency">Diamantes</span>
+              </div>
+              <h3 class="game-title">Free Fire</h3>
+            </div>
+            <div class="game-body">
+              <p class="game-desc">Recarga diamantes y tarjetas de forma directa ingresando tu ID de jugador.</p>
+              <div class="game-meta-box">
+                <span>Paquetes desde</span>
+                <strong>Bs 690</strong>
+              </div>
+            </div>
+          </div>
+          <div class="game-body" style="padding-top: 0;">
+            <button class="btn-primary" style="width: 100%;" onclick="openGameRecharge('ff')">Recargar Free Fire</button>
+          </div>
+        </article>
+
+        <!-- Blood Strike -->
+        <article class="game-card">
+          <div>
+            <div class="game-banner bs">
+              <div class="game-badges-row">
+                <span class="badge-currency">Gold / Pases</span>
+              </div>
+              <h3 class="game-title">Blood Strike</h3>
+            </div>
+            <div class="game-body">
+              <p class="game-desc">Obtén Gold y Strike Pass para desbloquear armas, operadores y recompensas.</p>
+              <div class="game-meta-box">
+                <span>Paquetes desde</span>
+                <strong>Bs 619</strong>
+              </div>
+            </div>
+          </div>
+          <div class="game-body" style="padding-top: 0;">
+            <button class="btn-primary" style="width: 100%;" onclick="openGameRecharge('bs')">Recargar Blood Strike</button>
+          </div>
+        </article>
+
+        <!-- PUBG Mobile -->
+        <article class="game-card">
+          <div>
+            <div class="game-banner pubg">
+              <div class="game-badges-row">
+                <span class="badge-currency">UC</span>
+              </div>
+              <h3 class="game-title">PUBG Mobile</h3>
+            </div>
+            <div class="game-body">
+              <p class="game-desc">Recarga UC al instante o canjea tus Dropkens por la recarga mínima.</p>
+              <div class="game-meta-box">
+                <span>Paquetes desde</span>
+                <strong>Bs 1363</strong>
+              </div>
+            </div>
+          </div>
+          <div class="game-body" style="padding-top: 0;">
+            <button class="btn-primary" style="width: 100%;" onclick="openGameRecharge('pubg')">Recargar PUBG Mobile</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="loyalty-strip">
+        <div>
+          <h3>¿Ya tienes Dropfichas acumuladas?</h3>
+          <p>Convierte cada 100 Dropfichas en 1 Dropken y canjéalo por la recarga mínima de PUBG Mobile en tu perfil.</p>
+        </div>
+        <button class="btn-secondary" onclick="navigateTo('account')">Ir a Perfil y Dropkens</button>
+      </div>
+    </section>
+
+    <!-- RECHARGE VIEW -->
+    <section id="view-recharge" class="view">
+      <div class="back-row">
+        <button class="btn-secondary" onclick="navigateTo('home')">← Volver a Juegos</button>
+        <div class="token-chip">
+          <span id="rechargeFichasText">0 Dropfichas</span>
+          <span>•</span>
+          <span id="rechargeDropkensText">0 Dropkens</span>
+        </div>
+      </div>
+
+      <div class="recharge-header-card">
+        <div>
+          <span class="slide-kicker" id="rechargeGameBadge">RECARGA DIRECTA</span>
+          <h1 id="rechargeGameTitle" class="slide-title" style="margin-bottom: 4px;">Juego</h1>
+          <p id="rechargeGameSubtitle" class="section-subtitle">Selecciona un paquete e ingresa los datos requeridos.</p>
+        </div>
+      </div>
+
+      <div class="recharge-grid">
+        <div>
+          <div class="panel">
+            <h2 class="panel-title">1. Datos del Jugador</h2>
+            <p class="panel-sub">Revisa bien tu ID antes de enviar el pedido.</p>
+
+            <div class="field-group">
+              <label for="playerIdInput" class="field-label">ID de Jugador / User ID *</label>
+              <input
+                id="playerIdInput"
+                type="text"
+                class="field-input"
+                placeholder="Ej: 1849203741"
+                autocomplete="off"
+              />
+              <div class="id-warning">
+                (VERIFIQUE QUE ESTE CORRECTAMENTE SU ID NO NOS HACEMOS RESPONSABLES DE SUS ERRORES)
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel-title">2. Selecciona un Paquete</h2>
+            <p class="panel-sub">Al tocar Seleccionar te llevaremos directo al botón de pago.</p>
+            <div id="packagesContainer" class="packages-list"></div>
+          </div>
+        </div>
+
+        <div id="checkoutPanel">
+          <div class="panel">
+            <h2 class="panel-title">3. Método de Pago</h2>
+            <p class="panel-sub">Elige cómo deseas completar tu recarga.</p>
+
+            <div class="payment-tabs">
+              <button id="tabPagoMovil" class="pay-tab active" onclick="selectPaymentMethod('pagomovil')">Pago Móvil</button>
+              <button id="tabDropkens" class="pay-tab" onclick="selectPaymentMethod('dropkens')">Canje Dropkens</button>
+            </div>
+
+            <div id="pagoMovilFields">
+              <div class="receiver-box">
+                <div class="receiver-title">Cuenta Receptora Pago Móvil</div>
+                <div class="receiver-line"><span>Banco:</span><strong id="recvBank">0105 - Banco Mercantil</strong></div>
+                <div class="receiver-line"><span>Teléfono:</span><strong id="recvPhone">0412-6957124</strong></div>
+                <div class="receiver-line"><span>Cédula / RIF:</span><strong id="recvId">V-33834432</strong></div>
+                <div class="copy-row">
+                  <button type="button" class="btn-copy-mini" onclick="copyPagoMovilData()">Copiar datos de Pago Móvil</button>
+                </div>
+              </div>
+
+              <p class="panel-sub" style="margin-bottom: 10px;">Datos obligatorios del emisor:</p>
+              <div class="sender-grid">
+                <div class="field-group">
+                  <label for="senderBank" class="field-label">Banco Emisor *</label>
+                  <input id="senderBank" type="text" class="field-input" placeholder="Ej: Banco Mercantil" required />
+                </div>
+                <div class="field-group">
+                  <label for="senderPhone" class="field-label">Teléfono Emisor *</label>
+                  <input id="senderPhone" type="text" class="field-input" placeholder="Ej: 0412-1234567" required />
+                </div>
+                <div class="field-group">
+                  <label for="senderRef" class="field-label">Referencia *</label>
+                  <input id="senderRef" type="text" class="field-input" placeholder="Ej: 0094821" required />
+                </div>
+                <div class="field-group">
+                  <label for="senderId" class="field-label">CI Emisor *</label>
+                  <input id="senderId" type="text" class="field-input" placeholder="Ej: V-28451902" required />
+                </div>
+              </div>
+            </div>
+
+            <div id="dropkensFields" style="display: none;">
+              <div class="receiver-box">
+                <div class="receiver-title">Canje con Dropkens</div>
+                <p style="color: #cbd5e1; font-size: 0.82rem;">
+                  100 Dropfichas = 1 Dropken. Tu saldo actual es de <strong id="summaryDropkensBalance">0 Dropkens</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <div class="summary-row">
+                <span>Juego:</span>
+                <strong id="summaryGame">—</strong>
+              </div>
+              <div class="summary-row">
+                <span>Paquete:</span>
+                <strong id="summaryPkg">Ninguno seleccionado</strong>
+              </div>
+              <div class="summary-row">
+                <span>Dropfichas a ganar:</span>
+                <strong id="summaryFichasGain" style="color: #c4b5fd;">0 Dropfichas</strong>
+              </div>
+              <div class="summary-row total">
+                <span>Total a pagar:</span>
+                <span id="summaryTotal" style="color: #93c5fd;">Bs 0</span>
+              </div>
+            </div>
+
+            <button id="submitPaymentBtn" class="btn-pay" onclick="processRechargeOrder()">
+              Realizar Pago
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCOUNT & PROFILE VIEW -->
+    <section id="view-account" class="view">
+      <div class="account-switch-bar">
+        <button id="switchLoginBtn" class="switch-btn active" onclick="setAccountTab('login')">Iniciar Sesión</button>
+        <button id="switchProfileBtn" class="switch-btn" onclick="setAccountTab('profile')">Perfil y Dropkens</button>
+      </div>
+
+      <div id="accountLoginPanel" class="login-card">
+        <h1 class="panel-title" style="font-size: 1.25rem;">Acceso a Drop Shop</h1>
+        <p class="panel-sub">Ingresa con un perfil rápido, continúa como invitado o escribe tus datos.</p>
+
+        <button class="quick-login-btn" onclick="quickLoginRandom()">Acceso Rápido: Alex R</button>
+        <button class="guest-btn" onclick="continueAsGuest()">Continuar como Invitado</button>
+
+        <div class="divider-label">O INGRESA TUS DATOS</div>
+
+        <form onsubmit="handleCustomLogin(event)">
+          <div class="field-group">
+            <label for="customNameInput" class="field-label">Nombre / Usuario</label>
+            <input id="customNameInput" type="text" class="field-input" placeholder="Ej: Alex R" required />
+          </div>
+          <div class="field-group">
+            <label for="customEmailInput" class="field-label">Correo electrónico</label>
+            <input id="customEmailInput" type="email" class="field-input" placeholder="Ej: alexr.demo@dropshop.ve" required />
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%;">Guardar y Ver Perfil</button>
+        </form>
+      </div>
+
+      <div id="accountProfilePanel" class="vertical-profile-wrap" style="display: none;">
+        <div class="vertical-profile-card">
+          <div class="profile-avatar-box">
+            <img id="profileEmblemImg" alt="Perfil oficial Drop Shop" />
+          </div>
+          <div id="profileDisplayName" class="profile-name">Invitado</div>
+          <div id="profileDisplayEmail" class="profile-email">invitado@dropshop.local</div>
+
+          <div class="loyalty-stats-col">
+            <div class="stat-row-card">
+              <span>Dropfichas acumuladas</span>
+              <strong id="profileFichasValue">0</strong>
+            </div>
+            <div class="stat-row-card">
+              <span>Dropkens disponibles (100 = 1)</span>
+              <strong id="profileDropkensValue">0</strong>
+            </div>
+          </div>
+
+          <div class="redeem-box">
+            <div class="redeem-title">Canje: Recarga Mínima PUBG Mobile</div>
+            <p class="redeem-desc">Requiere 1 Dropken (100 Dropfichas). Ingresa tu ID de PUBG Mobile para reclamar.</p>
+            <div class="field-group" style="margin-bottom: 10px;">
+              <input id="redeemPubgIdInput" type="text" class="field-input" placeholder="Tu ID de PUBG Mobile" />
+            </div>
+            <button class="btn-primary" style="width: 100%;" onclick="redeemPubgMinimum()">Canjear 1 Dropken por PUBG Mobile</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom: 0;">
+          <h3 class="panel-title">Historial de Movimientos</h3>
+          <p class="panel-sub">Últimas recargas y canjes registrados en este dispositivo.</p>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CURRENT_KEY = 'dropshop_recargas_v66';
+    const MIGRATION_KEYS = [
+      'dropshop_recargas_v65',
+      'dropshop_recargas_v64',
+      'dropshop_recargas_v63',
+      'dropshop_recargas_v62',
+      'dropshop_recargas_v61',
+      'dropshop_recargas_v60',
+      'dropshop_recargas_v59',
+      'dropshop_recargas_v58',
+      'dropshop_recargas_v57',
+      'dropshop_recargas_v56',
+      'dropshop_recargas_v55',
+      'dropshop_recargas_v54',
+      'dropshop_recargas_v53',
+      'dropshop_recargas_v52',
+      'dropshop_recargas_v51',
+      'dropshop_recargas_v50',
+      'dropshop_recargas_v49',
+      'dropshop_recargas_v48',
+      'dropshop_recargas_v47',
+      'dropshop_recargas_v46',
+      'dropshop_recargas_v45',
+      'dropshop_recargas_v44',
+      'dropshop_recargas_v43',
+      'dropshop_recargas_v42',
+      'dropshop_recargas_v41',
+      'dropshop_recargas_v40',
+      'dropshop_recargas_v39'
+    ];
+
+    const OFFICIAL_RECEIVER = {
+      bank: '0105 - Banco Mercantil',
+      phone: '0412-6957124',
+      idNumber: 'V-33834432'
+    };
+
+    const STORE_PROFILE_ART = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e3a8a"/>
+            <stop offset="55%" stop-color="#312e81"/>
+            <stop offset="100%" stop-color="#4c1d95"/>
+          </linearGradient>
+          <linearGradient id="chute" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82f6"/>
+            <stop offset="100%" stop-color="#1d4ed8"/>
+          </linearGradient>
+          <linearGradient id="crate" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8b5cf6"/>
+            <stop offset="100%" stop-color="#4338ca"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" fill="url(#sky)"/>
+        <circle cx="200" cy="175" r="120" fill="rgba(96,165,250,0.12)"/>
+        <path d="M90 135 Q200 45 310 135 Q275 155 245 135 Q200 160 155 135 Q120 155 90 135 Z" fill="url(#chute)" stroke="#93c5fd" stroke-width="4"/>
+        <line x1="105" y1="140" x2="165" y2="230" stroke="#e2e8f0" stroke-width="2.5"/>
+        <line x1="155" y1="142" x2="182" y2="230" stroke="#e2e8f0" stroke-width="2.5"/>
+        <line x1="200" y1="148" x2="200" y2="230" stroke="#e2e8f0" stroke-width="2.5"/>
+        <line x1="245" y1="142" x2="218" y2="230" stroke="#e2e8f0" stroke-width="2.5"/>
+        <line x1="295" y1="140" x2="235" y2="230" stroke="#e2e8f0" stroke-width="2.5"/>
+        <circle cx="268" cy="172" r="34" fill="#1e1b4b" stroke="#a78bfa" stroke-width="3.5"/>
+        <polygon points="244,152 252,134 263,148" fill="#94a3b8"/>
+        <polygon points="292,152 284,134 273,148" fill="#94a3b8"/>
+        <circle cx="268" cy="175" r="22" fill="#cbd5e1"/>
+        <rect x="251" y="166" width="34" height="14" rx="7" fill="#0f172a"/>
+        <circle cx="260" cy="173" r="4" fill="#60a5fa"/>
+        <circle cx="276" cy="173" r="4" fill="#60a5fa"/>
+        <circle cx="268" cy="182" r="3" fill="#1e293b"/>
+        <rect x="150" y="230" width="100" height="96" rx="14" fill="url(#crate)" stroke="#ddd6fe" stroke-width="4"/>
+        <rect x="166" y="248" width="68" height="60" rx="8" fill="rgba(15,23,42,0.45)" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+        <text x="200" y="286" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="26">DS</text>
+        <text x="200" y="362" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-weight="800" font-size="22" letter-spacing="1">DROP SHOP</text>
+      </svg>
+    `);
+
+    const GAMES_CATALOG = {
+      ff: {
+        id: 'ff',
+        name: 'Free Fire',
+        badge: 'POPULAR',
+        currency: 'Diamantes',
+        subtitle: 'Recarga directa en Bs. (+120 Bs) • 1 Dropficha por cada 100 Diamantes.',
+        packages: [
+          { id: 'ff-110', name: '110 Diamantes', bonus: '+10 Extra', priceBs: 940, fichas: 1 },
+          { id: 'ff-341', name: '341 Diamantes', bonus: '+31 Extra', priceBs: 2570, fichas: 3 },
+          { id: 'ff-572', name: '572 Diamantes', bonus: '+52 Extra', priceBs: 4370, fichas: 5 },
+          { id: 'ff-1166', name: '1166 Diamantes', bonus: '+106 Extra', priceBs: 8040, fichas: 11 },
+          { id: 'ff-2398', name: '2398 Diamantes', bonus: '+218 Extra', priceBs: 15820, fichas: 23 },
+          { id: 'ff-6160', name: '6160 Diamantes', bonus: '+560 Extra', priceBs: 40020, fichas: 61 },
+          { id: 'ff-tar-basica', name: 'Tarjeta Básica', bonus: 'Pase / Tarjeta', priceBs: 690, fichas: 1 },
+          { id: 'ff-tar-semanal', name: 'Tarjeta Semanal', bonus: '7 Días', priceBs: 2610, fichas: 2 },
+          { id: 'ff-tar-mensual', name: 'Tarjeta Mensual', bonus: '30 Días', priceBs: 11770, fichas: 11 }
+        ]
+      },
+      bs: {
+        id: 'bs',
+        name: 'Blood Strike',
+        badge: '',
+        currency: 'Gold / Pases',
+        subtitle: 'Recarga directa en Bs. (+100 Bs) • 1 Dropficha por cada 100 Gold.',
+        packages: [
+          { id: 'bs-51', name: '51 Gold', bonus: 'Entrega rápida', priceBs: 619, fichas: 1 },
+          { id: 'bs-105', name: '105 Gold', bonus: '+5 Bonus', priceBs: 1008, fichas: 1 },
+          { id: 'bs-320', name: '320 Gold', bonus: '+20 Bonus', priceBs: 2800, fichas: 3 },
+          { id: 'bs-540', name: '540 Gold', bonus: '+40 Bonus', priceBs: 4615, fichas: 5 },
+          { id: 'bs-1100', name: '1100 Gold', bonus: '+100 Bonus', priceBs: 9118, fichas: 11 },
+          { id: 'bs-2260', name: '2260 Gold', bonus: '+260 Bonus', priceBs: 18147, fichas: 22 },
+          { id: 'bs-5800', name: '5800 Gold', bonus: '+800 Bonus', priceBs: 45212, fichas: 58 },
+          { id: 'bs-pass-elite', name: 'Strike Pass Elite', bonus: 'Pase de Temporada', priceBs: 4129, fichas: 4 },
+          { id: 'bs-pass-premium', name: 'Strike Pass Premium', bonus: 'Pase Premium', priceBs: 9162, fichas: 9 }
+        ]
+      },
+      pubg: {
+        id: 'pubg',
+        name: 'PUBG Mobile',
+        badge: '',
+        currency: 'UC',
+        subtitle: 'Recarga directa en Bs. (+250 Bs) • 1 Dropficha por cada 60 UC.',
+        packages: [
+          { id: 'pubg-60', name: '60 UC (Mínima)', bonus: 'Canjeable con 1 Dropken', priceBs: 1363, fichas: 1 },
+          { id: 'pubg-325', name: '325 UC', bonus: '+25 UC Bonus', priceBs: 5845, fichas: 5 },
+          { id: 'pubg-660', name: '660 UC', bonus: '+60 UC Bonus', priceBs: 11418, fichas: 11 },
+          { id: 'pubg-1800', name: '1800 UC', bonus: 'Entrega directa', priceBs: 28168, fichas: 30 },
+          { id: 'pubg-3850', name: '3850 UC', bonus: 'Gran paquete', priceBs: 56108, fichas: 64 },
+          { id: 'pubg-8100', name: '8100 UC', bonus: 'Paquete mayor', priceBs: 110691, fichas: 135 }
+        ]
+      }
+    };
+
+    const DEFAULT_STATE = {
+      user: {
+        name: 'Alex R',
+        email: 'alexr.demo@dropshop.ve',
+        isGuest: false
+      },
+      fichas: 40,
+      dropkens: 1,
+      receiverAccount: {
+        bank: OFFICIAL_RECEIVER.bank,
+        phone: OFFICIAL_RECEIVER.phone,
+        idNumber: OFFICIAL_RECEIVER.idNumber
+      },
+      history: [
+        {
+          id: 'ORD-1001',
+          title: 'Dropfichas iniciales de bienvenida',
+          detail: 'Saldo promocional activo',
+          status: 'Completado'
+        }
+      ]
+    };
+
+    function formatBs(amount) {
+      return `Bs ${Number(amount || 0).toLocaleString('es-VE')}`;
+    }
+
+    function loadAndMigrateState() {
+      const existing = localStorage.getItem(CURRENT_KEY);
+      if (existing) {
+        try {
+          return mergeWithDefaults(JSON.parse(existing));
+        } catch (_) {}
+      }
+
+      for (const oldKey of MIGRATION_KEYS) {
+        const raw = localStorage.getItem(oldKey);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            const migrated = mergeWithDefaults(parsed);
+            localStorage.setItem(CURRENT_KEY, JSON.stringify(migrated));
+            return migrated;
+          } catch (_) {}
+        }
+      }
+
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      localStorage.setItem(CURRENT_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+
+    function mergeWithDefaults(parsed) {
+      const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      const cleanName = parsed?.user?.name && !/jose y smith/i.test(parsed.user.name)
+        ? parsed.user.name
+        : base.user.name;
+      const cleanEmail = parsed?.user?.email && !/jose|smith/i.test(parsed.user.email)
+        ? parsed.user.email
+        : base.user.email;
+
+      return {
+        user: {
+          name: cleanName,
+          email: cleanEmail,
+          isGuest: Boolean(parsed?.user?.isGuest)
+        },
+        fichas: Number.isFinite(Number(parsed?.fichas)) ? Math.max(0, Math.floor(Number(parsed.fichas))) : base.fichas,
+        dropkens: Number.isFinite(Number(parsed?.dropkens)) ? Math.max(0, Math.floor(Number(parsed.dropkens))) : base.dropkens,
+        receiverAccount: {
+          bank: OFFICIAL_RECEIVER.bank,
+          phone: OFFICIAL_RECEIVER.phone,
+          idNumber: OFFICIAL_RECEIVER.idNumber
+        },
+        history: Array.isArray(parsed?.history) && parsed.history.length ? parsed.history : base.history
+      };
+    }
+
+    let state = loadAndMigrateState();
+    let currentSlide = 0;
+    let activeGameId = 'ff';
+    let selectedPackageId = GAMES_CATALOG.ff.packages[0].id;
+    let paymentMethod = 'pagomovil';
+
+    function saveState() {
+      localStorage.setItem(CURRENT_KEY, JSON.stringify(state));
+      renderTokenBadges();
+      renderProfileView();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3200);
+    }
+
+    function initArtwork() {
+      ['headerEmblemImg', 'slideArt1', 'slideArt2', 'slideArt3', 'profileEmblemImg'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.src = STORE_PROFILE_ART;
+      });
+    }
+
+    function navigateTo(viewName) {
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
+
+      document.getElementById('navHomeBtn').classList.toggle('active', viewName === 'home');
+      document.getElementById('navAccountBtn').classList.toggle('active', viewName === 'account');
+
+      if (viewName === 'account') {
+        renderProfileView();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToCatalog() {
+      navigateTo('home');
+      setTimeout(() => {
+        const el = document.getElementById('catalogSection');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function setSlide(index) {
+      const total = 3;
+      currentSlide = ((index % total) + total) % total;
+      const slidesEl = document.getElementById('carouselSlides');
+      slidesEl.style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      setSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      setSlide(currentSlide - 1);
+    }
+
+    function renderTokenBadges() {
+      const fText = `${state.fichas} Dropfichas`;
+      const dText = `${state.dropkens} Dropkens`;
+      document.getElementById('topFichasText').textContent = fText;
+      document.getElementById('topDropkensText').textContent = dText;
+      document.getElementById('rechargeFichasText').textContent = fText;
+      document.getElementById('rechargeDropkensText').textContent = dText;
+      document.getElementById('summaryDropkensBalance').textContent = dText;
+    }
+
+    function openGameRecharge(gameId) {
+      const game = GAMES_CATALOG[gameId] || GAMES_CATALOG.ff;
+      activeGameId = game.id;
+      selectedPackageId = game.packages[0].id;
+
+      document.getElementById('rechargeGameBadge').textContent = game.badge ? `${game.badge} • ${game.currency}` : game.currency;
+      document.getElementById('rechargeGameTitle').textContent = game.name;
+      document.getElementById('rechargeGameSubtitle').textContent = game.subtitle;
+
+      document.getElementById('recvBank').textContent = OFFICIAL_RECEIVER.bank;
+      document.getElementById('recvPhone').textContent = OFFICIAL_RECEIVER.phone;
+      document.getElementById('recvId').textContent = OFFICIAL_RECEIVER.idNumber;
+
+      renderPackages();
+      updateCheckoutSummary();
+      navigateTo('recharge');
+    }
+
+    function copyPagoMovilData() {
+      const text = `Pago Móvil Drop Shop
+Banco: ${OFFICIAL_RECEIVER.bank}
+Teléfono: ${OFFICIAL_RECEIVER.phone}
+Cédula: ${OFFICIAL_RECEIVER.idNumber}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Datos de Pago Móvil copiados al portapapeles.');
+        }).catch(() => {
+          showToast('Mercantil • 0412-6957124 • V-33834432');
+        });
+      } else {
+        showToast('Mercantil • 0412-6957124 • V-33834432');
+      }
+    }
+
+    function renderPackages() {
+      const game = GAMES_CATALOG[activeGameId];
+      const container = document.getElementById('packagesContainer');
+      container.innerHTML = '';
+
+      game.packages.forEach((pkg) => {
+        const isSelected = pkg.id === selectedPackageId;
+        const card = document.createElement('div');
+        card.className = `pkg-card ${isSelected ? 'selected' : ''}`;
+        card.innerHTML = `
+          <div>
+            <div class="pkg-name">${pkg.name}</div>
+            <div class="pkg-bonus">${pkg.bonus}</div>
+          </div>
+          <div>
+            <div class="pkg-price-row" style="margin-bottom: 10px;">
+              <span class="pkg-price">${formatBs(pkg.priceBs)}</span>
+              <span class="pkg-fichas">+${pkg.fichas} Dropfichas</span>
+            </div>
+            <button type="button" class="btn-select" onclick="selectPackage('${pkg.id}')">
+              ${isSelected ? 'Seleccionado' : 'Seleccionar'}
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectPackage(pkgId) {
+      selectedPackageId = pkgId;
+      renderPackages();
+      updateCheckoutSummary();
+
+      const payBtn = document.getElementById('submitPaymentBtn');
+      if (payBtn) {
+        payBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function selectPaymentMethod(method) {
+      paymentMethod = method;
+      document.getElementById('tabPagoMovil').classList.toggle('active', method === 'pagomovil');
+      document.getElementById('tabDropkens').classList.toggle('active', method === 'dropkens');
+      document.getElementById('pagoMovilFields').style.display = method === 'pagomovil' ? 'block' : 'none';
+      document.getElementById('dropkensFields').style.display = method === 'dropkens' ? 'block' : 'none';
+      updateCheckoutSummary();
+    }
+
+    function updateCheckoutSummary() {
+      const game = GAMES_CATALOG[activeGameId];
+      const pkg = game.packages.find((p) => p.id === selectedPackageId) || game.packages[0];
+      selectedPackageId = pkg.id;
+
+      document.getElementById('summaryGame').textContent = game.name;
+      document.getElementById('summaryPkg').textContent = `${pkg.name} (${pkg.bonus})`;
+      document.getElementById('summaryFichasGain').textContent = `+${pkg.fichas} Dropfichas`;
+
+      if (paymentMethod === 'dropkens') {
+        document.getElementById('summaryTotal').textContent = '1 Dropken (Mínima)';
+      } else {
+        document.getElementById('summaryTotal').textContent = formatBs(pkg.priceBs);
+      }
+    }
+
+    function addLoyaltyFichas(amount) {
+      state.fichas += amount;
+      const converted = Math.floor(state.fichas / 100);
+      if (converted > 0) {
+        state.dropkens += converted;
+        state.fichas = state.fichas % 100;
+      }
+    }
+
+    function processRechargeOrder() {
+      const playerId = document.getElementById('playerIdInput').value.trim();
+      if (!playerId) {
+        showToast('Ingresa tu ID de Jugador antes de continuar.');
+        document.getElementById('playerIdInput').focus();
+        return;
+      }
+
+      const game = GAMES_CATALOG[activeGameId];
+      const pkg = game.packages.find((p) => p.id === selectedPackageId) || game.packages[0];
+
+      if (paymentMethod === 'pagomovil') {
+        const sBank = document.getElementById('senderBank').value.trim();
+        const sPhone = document.getElementById('senderPhone').value.trim();
+        const sRef = document.getElementById('senderRef').value.trim();
+        const sId = document.getElementById('senderId').value.trim();
+
+        if (!sBank || !sPhone || !sRef || !sId) {
+          showToast('Completa Banco, Teléfono, Referencia y CI del emisor en Pago Móvil.');
+          return;
+        }
+
+        addLoyaltyFichas(pkg.fichas);
+        state.history.unshift({
+          id: `ORD-${Math.floor(1000 + Math.random() * 9000)}`,
+          title: `${game.name} — ${pkg.name} (${formatBs(pkg.priceBs)})`,
+          detail: `ID: ${playerId} • Ref: ${sRef} (+${pkg.fichas} Dropfichas)`,
+          status: 'Registrado'
+        });
+        saveState();
+        showToast(`Pedido registrado para ${game.name} (${formatBs(pkg.priceBs)}).`);
+      } else {
+        if (state.dropkens < 1) {
+          showToast('Necesitas al menos 1 Dropken (100 Dropfichas) para canjear.');
+          return;
+        }
+        state.dropkens -= 1;
+        state.history.unshift({
+          id: `CNJ-${Math.floor(1000 + Math.random() * 9000)}`,
+          title: `Canje Dropken — ${game.name} (${pkg.name})`,
+          detail: `ID: ${playerId} • Usó 1 Dropken`,
+          status: 'Canjeado'
+        });
+        saveState();
+        showToast('Canje realizado con 1 Dropken.');
+      }
+    }
+
+    function setAccountTab(tab) {
+      document.getElementById('switchLoginBtn').classList.toggle('active', tab === 'login');
+      document.getElementById('switchProfileBtn').classList.toggle('active', tab === 'profile');
+      document.getElementById('accountLoginPanel').style.display = tab === 'login' ? 'block' : 'none';
+      document.getElementById('accountProfilePanel').style.display = tab === 'profile' ? 'flex' : 'none';
+      if (tab === 'profile') renderProfileView();
+    }
+
+    function quickLoginRandom() {
+      const presets = [
+        { name: 'Alex R', email: 'alexr.demo@dropshop.ve' },
+        { name: 'Valeria R', email: 'valeria.r@dropshop.ve' },
+        { name: 'Diego M', email: 'diego.m@dropshop.ve' }
+      ];
+      const chosen = presets[Math.floor(Math.random() * presets.length)];
+      state.user = { name: chosen.name, email: chosen.email, isGuest: false };
+      saveState();
+      setAccountTab('profile');
+      showToast(`Sesión iniciada como ${chosen.name}.`);
+    }
+
+    function continueAsGuest() {
+      state.user = { name: 'Invitado', email: 'modo.invitado@dropshop.local', isGuest: true };
+      saveState();
+      setAccountTab('profile');
+      showToast('Continuando como Invitado.');
+    }
+
+    function handleCustomLogin(event) {
+      event.preventDefault();
+      const name = document.getElementById('customNameInput').value.trim();
+      const email = document.getElementById('customEmailInput').value.trim();
+      if (!name || !email) return;
+      state.user = { name, email, isGuest: false };
+      saveState();
+      setAccountTab('profile');
+      showToast(`Perfil actualizado para ${name}.`);
+    }
+
+    function redeemPubgMinimum() {
+      const pubgId = document.getElementById('redeemPubgIdInput').value.trim();
+      if (!pubgId) {
+        showToast('Ingresa tu ID de PUBG Mobile para canjear.');
+        document.getElementById('redeemPubgIdInput').focus();
+        return;
+      }
+      if (state.dropkens < 1) {
+        showToast('Aún no tienes 1 Dropken disponible (100 Dropfichas = 1 Dropken).');
+        return;
+      }
+      state.dropkens -= 1;
+      state.history.unshift({
+        id: `PUBG-${Math.floor(1000 + Math.random() * 9000)}`,
+        title: 'Canje Recarga Mínima PUBG Mobile (60 UC)',
+        detail: `ID PUBG: ${pubgId} • -1 Dropken`,
+        status: 'Canjeado'
+      });
+      document.getElementById('redeemPubgIdInput').value = '';
+      saveState();
+      showToast('¡Canje enviado para recarga mínima de PUBG Mobile!');
+    }
+
+    function renderProfileView() {
+      document.getElementById('profileDisplayName').textContent = state.user.name;
+      document.getElementById('profileDisplayEmail').textContent = state.user.email;
+      document.getElementById('profileFichasValue').textContent = `${state.fichas} Dropfichas`;
+      document.getElementById('profileDropkensValue').textContent = `${state.dropkens} Dropkens`;
+
+      const listEl = document.getElementById('historyList');
+      listEl.innerHTML = '';
+      state.history.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+        row.innerHTML = `
+          <div>
+            <strong>${item.title}</strong>
+            <span>${item.detail} • ${item.id}</span>
+          </div>
+          <span class="history-badge">${item.status}</span>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    initArtwork();
+    renderTokenBadges();
+    renderPackages();
+    updateCheckoutSummary();
+    renderProfileView();
+  </script>
+</body>
+</html>
